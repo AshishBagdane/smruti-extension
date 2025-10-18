@@ -13,6 +13,49 @@ interface Reminder {
   createdAt: number;
 }
 
+async function handleSnooze(reminderId: string, snoozeMinutes: number) {
+  console.log(
+    `⏰ Snoozing reminder ${reminderId} for ${snoozeMinutes} minutes`
+  );
+
+  // Get the reminder
+  const result = await chrome.storage.local.get(STORAGE_KEY);
+  const reminders: Reminder[] = result[STORAGE_KEY] || [];
+  const reminder = reminders.find((r) => r.id === reminderId);
+
+  if (!reminder) {
+    console.log("⚠️ Reminder not found for snooze");
+    return;
+  }
+
+  // Create a snooze alarm
+  const snoozeAlarmName = `snooze-${reminderId}`;
+  await chrome.alarms.create(snoozeAlarmName, {
+    delayInMinutes: snoozeMinutes,
+  });
+
+  console.log(
+    `✅ Snooze alarm created: ${snoozeAlarmName} for ${snoozeMinutes} minutes`
+  );
+}
+
+// Listen for messages from content script
+chrome.runtime.onMessage.addListener(
+  (
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    message: any,
+    sender: chrome.runtime.MessageSender,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    sendResponse: (response?: any) => void
+  ) => {
+    if (message.type === "SNOOZE_REMINDER") {
+      handleSnooze(message.reminderId, message.snoozeMinutes);
+      sendResponse({ success: true });
+    }
+    return true;
+  }
+);
+
 chrome.runtime.onInstalled.addListener(() => {
   console.log("✅ Focus Flow installed");
   scheduleAllReminders();
@@ -30,9 +73,76 @@ chrome.storage.onChanged.addListener(
   }
 );
 
+async function handleSnoozeAlarm(reminderId: string) {
+  console.log("⏰ Snooze alarm triggered for:", reminderId);
+
+  // Get the reminder
+  const result = await chrome.storage.local.get(STORAGE_KEY);
+  const reminders: Reminder[] = result[STORAGE_KEY] || [];
+  const reminder = reminders.find((r) => r.id === reminderId);
+
+  if (!reminder) {
+    console.log("⚠️ Reminder not found");
+    return;
+  }
+
+  // Show the reminder again (reuse existing logic)
+  try {
+    const tabs = await chrome.tabs.query({ currentWindow: true });
+
+    const accessibleTabs = tabs.filter(
+      (tab) =>
+        tab.url &&
+        !tab.url.startsWith("chrome://") &&
+        !tab.url.startsWith("chrome-extension://") &&
+        !tab.url.startsWith("edge://") &&
+        !tab.url.startsWith("about:")
+    );
+
+    if (accessibleTabs.length === 0) {
+      showNotification(reminder);
+      return;
+    }
+
+    const activeTab = accessibleTabs.find((tab) => tab.active);
+    const targetTab = activeTab || accessibleTabs[0];
+
+    if (!targetTab.id) {
+      showNotification(reminder);
+      return;
+    }
+
+    const tabId = targetTab.id;
+
+    await chrome.scripting.executeScript({
+      target: { tabId },
+      files: ["content/content.js"],
+    });
+
+    await new Promise((resolve) => setTimeout(resolve, 500));
+
+    await chrome.tabs.sendMessage(tabId, {
+      type: "SHOW_REMINDER",
+      reminder: reminder,
+    });
+
+    await chrome.tabs.update(tabId, { active: true });
+  } catch (err) {
+    console.error("❌ Error showing snoozed reminder:", err);
+    showNotification(reminder);
+  }
+}
+
 chrome.alarms.onAlarm.addListener((alarm: chrome.alarms.Alarm) => {
   console.log("⏰ Alarm triggered:", alarm.name);
-  handleAlarm(alarm);
+
+  // Check if it's a snooze alarm
+  if (alarm.name.startsWith("snooze-")) {
+    const reminderId = alarm.name.replace("snooze-", "");
+    handleSnoozeAlarm(reminderId);
+  } else {
+    handleAlarm(alarm);
+  }
 });
 
 async function scheduleAllReminders() {

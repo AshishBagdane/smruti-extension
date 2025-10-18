@@ -77,7 +77,13 @@ function showReminderOverlay(reminder: ShowReminderMessage["reminder"]) {
       onSnooze: () => {
         console.log("⏰ Reminder snoozed");
         removeOverlay();
-        setTimeout(() => showReminderOverlay(reminder), 10 * 60 * 1000);
+
+        // Tell background worker to snooze this reminder
+        chrome.runtime.sendMessage({
+          type: "SNOOZE_REMINDER",
+          reminderId: reminder.id,
+          snoozeMinutes: 10,
+        });
       },
     })
   );
