@@ -1,0 +1,753 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Electric Blue Interactive Colors */
+  --color-electric: var(--electric);
+  --color-electric-hover: var(--electric-hover);
+  --color-electric-active: var(--electric-active);
+  --color-electric-glow: var(--electric-glow);
+
+  /* Border radius tokens */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Shadow glow tokens */
+  --shadow-glow-sm: var(--shadow-glow-sm);
+  --shadow-glow-md: var(--shadow-glow-md);
+  --shadow-glow-lg: var(--shadow-glow-lg);
+  --shadow-glow-xl: var(--shadow-glow-xl);
+}
+
+/* =============================================
+   FOCUS FLOW DESIGN SYSTEM
+   Apple-Quality Minimalism with Electric Blue
+   ============================================= */
+
+:root {
+  /* ===== CORE RADIUS ===== */
+  --radius: 1rem;
+
+  /* ===== LIGHT MODE - GRAYSCALE FOUNDATION ===== */
+
+  /* Base Surfaces */
+  --background: #ffffff;
+  --foreground: #222222;
+
+  /* Cards & Elevated Surfaces */
+  --card: #f8f8f8;
+  --card-foreground: #222222;
+
+  /* Popovers & Modals */
+  --popover: #ffffff;
+  --popover-foreground: #222222;
+
+  /* Primary - Grayscale Dark */
+  --primary: #3a3a3a;
+  --primary-foreground: #ffffff;
+
+  /* Electric Blue - Strategic Accents ONLY */
+  --electric: #007fff;
+  --electric-hover: #0066cc;
+  --electric-active: #0052a3;
+  --electric-glow: rgba(0, 127, 255, 0.1);
+
+  /* Secondary Surfaces */
+  --secondary: #f0f0f0;
+  --secondary-foreground: #222222;
+
+  /* Muted Elements */
+  --muted: #e0e0e0;
+  --muted-foreground: #666666;
+
+  /* Accent - Subtle Gray */
+  --accent: #525252;
+  --accent-foreground: #ffffff;
+
+  /* Destructive Actions */
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+
+  /* Borders & Lines */
+  --border: #e0e0e0;
+  --input: #f8f8f8;
+  --ring: #007fff;
+
+  /* Shadows - Apple-style soft and subtle */
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.06);
+
+  /* Typography Scale - Apple HIG Aligned */
+  --text-display: 4rem; /* 64px - Hero text */
+  --text-title-1: 3rem; /* 48px - Page titles */
+  --text-title-2: 2rem; /* 32px - Section headers */
+  --text-title-3: 1.5rem; /* 24px - Subsections */
+  --text-body-lg: 1.125rem; /* 18px - Large body */
+  --text-body: 1rem; /* 16px - Default body */
+  --text-body-sm: 0.875rem; /* 14px - Small body */
+  --text-caption: 0.75rem; /* 12px - Captions/labels */
+}
+
+.dark {
+  /* ===== DARK MODE - ELECTRIC BLUE EMPHASIS ===== */
+
+  /* Base Surfaces */
+  --background: #0a0a0a;
+  --foreground: #f5f5f5;
+
+  /* Cards & Elevated Surfaces */
+  --card: rgba(20, 20, 20, 0.7);
+  --card-foreground: #ececec;
+
+  /* Popovers & Modals */
+  --popover: #151515;
+  --popover-foreground: #ececec;
+
+  /* Primary - Muted Charcoal */
+  --primary: #4a4a4a;
+  --primary-foreground: #ffffff;
+
+  /* Electric Blue - AMPLIFIED for dark mode energy */
+  --electric: #00d9ff;
+  --electric-hover: #33e3ff;
+  --electric-active: #00b8d4;
+  --electric-glow: rgba(0, 217, 255, 0.15);
+
+  /* Secondary Surfaces */
+  --secondary: #1a1a1a;
+  --secondary-foreground: #d4d4d4;
+
+  /* Muted Elements */
+  --muted: #161616;
+  --muted-foreground: #a0a0a0;
+
+  /* Accent - Muted Gray */
+  --accent: #404040;
+  --accent-foreground: #ffffff;
+
+  /* Destructive Actions */
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+
+  /* Borders & Lines */
+  --border: #2c2c2c;
+  --input: #171717;
+  --ring: #00d9ff;
+
+  /* Shadows - Enhanced for depth in dark mode */
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.55);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.7);
+
+  /* Electric Blue Glow Effects */
+  --shadow-glow-sm: 0 0 16px rgba(0, 217, 255, 0.08);
+  --shadow-glow-md: 0 0 24px rgba(0, 217, 255, 0.12);
+  --shadow-glow-lg: 0 0 32px rgba(0, 217, 255, 0.16);
+  --shadow-glow-xl: 0 0 48px rgba(0, 217, 255, 0.2);
+}
+
+/* =============================================
+   BASE STYLES
+   ============================================= */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-variation-settings: "opsz" 32;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    font-size: var(--text-body);
+    line-height: 1.6;
+  }
+
+  /* Light Theme Background */
+  body {
+    background: #ffffff;
+  }
+
+  /* Dark Theme Background - Enhanced texture */
+  .dark body {
+    color: var(--foreground);
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.02'/%3E%3C/svg%3E"),
+      #0a0a0a;
+    background-attachment: fixed;
+  }
+
+  /* ===== TYPOGRAPHY SYSTEM ===== */
+
+  h1,
+  .text-display {
+    font-size: var(--text-display);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  h2,
+  .text-title-1 {
+    font-size: var(--text-title-1);
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  h3,
+  .text-title-2 {
+    font-size: var(--text-title-2);
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  h4,
+  .text-title-3 {
+    font-size: var(--text-title-3);
+    font-weight: 400;
+    line-height: 1.3;
+  }
+
+  p,
+  .text-body {
+    font-size: var(--text-body);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .text-body-lg {
+    font-size: var(--text-body-lg);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .text-body-sm {
+    font-size: var(--text-body-sm);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  .text-caption {
+    font-size: var(--text-caption);
+    line-height: 1.4;
+    font-weight: 300;
+  }
+
+  /* ===== INTERACTIVE ELEMENTS ===== */
+
+  /* Links - Electric Blue */
+  a {
+    color: var(--electric);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  a:hover {
+    color: var(--electric-hover);
+  }
+
+  a:active {
+    color: var(--electric-active);
+  }
+
+  /* Focus Styles - High contrast for accessibility */
+  .focus-visible:focus-visible,
+  *:focus-visible {
+    outline: 2px solid var(--electric);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+
+  .dark .focus-visible:focus-visible,
+  .dark *:focus-visible {
+    outline-color: var(--electric);
+    box-shadow: 0 0 0 4px var(--electric-glow);
+  }
+
+  /* Selection Styles */
+  ::selection {
+    background: var(--electric-glow);
+    color: var(--foreground);
+  }
+
+  .dark ::selection {
+    background: rgba(0, 217, 255, 0.25);
+    color: var(--foreground);
+  }
+
+  /* ===== CUSTOM SCROLLBAR ===== */
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--electric);
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: #2c2c2c;
+    border-radius: 4px;
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: var(--electric);
+  }
+}
+
+/* =============================================
+   COMPONENT SYSTEM
+   ============================================= */
+
+@layer components {
+  /* ===== CONTAINERS ===== */
+
+  .container-app {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .container-app {
+      padding: 0 1rem;
+    }
+  }
+
+  /* ===== CARDS ===== */
+
+  /* Base Card - Elevated grayscale */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  /* Glass Card - Frosted effect */
+  .card-glass {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(20px) saturate(120%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-md);
+  }
+
+  .dark .card-glass {
+    background: rgba(20, 20, 20, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  /* Interactive Card - Electric Blue glow on hover (dark mode) */
+  .card-interactive {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+  }
+
+  .card-interactive:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+
+  .dark .card-interactive:hover {
+    border-color: var(--electric);
+    box-shadow: var(--shadow-lg), var(--shadow-glow-sm);
+  }
+
+  /* ===== BUTTONS ===== */
+
+  /* Base Button Styles */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-size: var(--text-body);
+    font-weight: 500;
+    border-radius: 2rem;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    border: none;
+    outline: none;
+  }
+
+  /* Primary Button - Grayscale (light) / Electric Blue (dark) */
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn-primary:hover {
+    background: #2a2a2a;
+    transform: scale(1.02);
+    box-shadow: var(--shadow-md);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  .dark .btn-primary {
+    background: var(--electric);
+    color: #0a0a0a;
+    font-weight: 600;
+    box-shadow: var(--shadow-glow-sm);
+  }
+
+  .dark .btn-primary:hover {
+    background: var(--electric-hover);
+    box-shadow: var(--shadow-glow-md);
+    transform: scale(1.02);
+  }
+
+  /* Secondary Button - Outlined */
+  .btn-secondary {
+    background: transparent;
+    color: var(--foreground);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover {
+    background: var(--muted);
+  }
+
+  /* Ghost Button - Minimal */
+  .btn-ghost {
+    background: transparent;
+    color: var(--foreground);
+  }
+
+  .btn-ghost:hover {
+    background: var(--muted);
+  }
+
+  /* Electric Button - Always electric blue */
+  .btn-electric {
+    background: var(--electric);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn-electric:hover {
+    background: var(--electric-hover);
+    box-shadow: var(--shadow-md);
+    transform: scale(1.02);
+  }
+
+  .dark .btn-electric {
+    box-shadow: var(--shadow-glow-sm);
+  }
+
+  .dark .btn-electric:hover {
+    box-shadow: var(--shadow-glow-md);
+  }
+
+  /* Destructive Button */
+  .btn-destructive {
+    background: var(--destructive);
+    color: var(--destructive-foreground);
+  }
+
+  .btn-destructive:hover {
+    background: #b91c1c;
+    transform: scale(1.02);
+  }
+
+  /* ===== BADGES ===== */
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    font-size: var(--text-caption);
+    font-weight: 500;
+    border-radius: 1rem;
+    background: var(--muted);
+    color: var(--muted-foreground);
+    border: 1px solid var(--border);
+  }
+
+  .badge-electric {
+    background: var(--electric-glow);
+    color: var(--electric);
+    border: 1px solid var(--electric);
+  }
+
+  .dark .badge-electric {
+    background: rgba(0, 217, 255, 0.1);
+    border-color: rgba(0, 217, 255, 0.3);
+  }
+
+  /* ===== INPUTS ===== */
+
+  .input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: var(--text-body);
+    color: var(--foreground);
+    background: var(--input);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    transition: all 0.2s ease;
+  }
+
+  .input:focus {
+    outline: none;
+    border-color: var(--electric);
+    box-shadow: 0 0 0 3px var(--electric-glow);
+  }
+
+  .input::placeholder {
+    color: var(--muted-foreground);
+  }
+
+  /* ===== OVERLAYS ===== */
+
+  /* Fullscreen overlay backdrop */
+  .overlay-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(8px);
+    z-index: 50;
+  }
+
+  .dark .overlay-backdrop {
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  /* Overlay content container */
+  .overlay-content {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    z-index: 51;
+  }
+
+  /* ===== GLOW EFFECTS (Dark Mode Only) ===== */
+
+  .dark .glow-electric {
+    box-shadow: var(--shadow-glow-sm);
+  }
+
+  .dark .glow-electric-hover {
+    transition: box-shadow 0.3s ease;
+  }
+
+  .dark .glow-electric-hover:hover {
+    box-shadow: var(--shadow-glow-md);
+  }
+
+  /* ===== LOADING SPINNER ===== */
+
+  .spinner {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--muted);
+    border-top-color: var(--electric);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* ===== DIVIDERS ===== */
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 1.5rem 0;
+  }
+}
+
+/* =============================================
+   UTILITY ANIMATIONS
+   ============================================= */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* Animation utility classes */
+.animate-fade-in {
+  animation: fade-in 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-slide-up {
+  animation: slide-up 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-slide-down {
+  animation: slide-down 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-scale-in {
+  animation: scale-in 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* =============================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================= */
+
+@media (max-width: 768px) {
+  :root {
+    --text-display: 2.5rem; /* 40px on mobile */
+    --text-title-1: 2rem; /* 32px */
+    --text-title-2: 1.5rem; /* 24px */
+    --text-title-3: 1.25rem; /* 20px */
+  }
+
+  .btn {
+    padding: 0.625rem 1.25rem;
+    font-size: var(--text-body-sm);
+  }
+}
+
+/* =============================================
+   ACCESSIBILITY
+   ============================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --border: #000000;
+  }
+
+  .dark {
+    --border: #ffffff;
+  }
+}
