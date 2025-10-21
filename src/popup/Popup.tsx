@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Toaster, toast } from "sonner";
 import { AddReminderDialog } from "@/components/AddReminderDialog";
 import { ReminderItem } from "@/components/ReminderItem";
 import { storage } from "@/lib/storage";
@@ -32,6 +33,32 @@ export default function Popup() {
     }
   }, []);
 
+  // Listen for toast messages from background
+  useEffect(() => {
+    const handleMessage = (message: {
+      type: string;
+      message: string;
+      toastType?: string;
+    }) => {
+      if (message.type === "SHOW_TOAST") {
+        const type = message.toastType || "info";
+        if (type === "success") {
+          toast.success(message.message);
+        } else if (type === "error") {
+          toast.error(message.message);
+        } else {
+          toast.info(message.message);
+        }
+      }
+    };
+
+    chrome.runtime.onMessage.addListener(handleMessage);
+
+    return () => {
+      chrome.runtime.onMessage.removeListener(handleMessage);
+    };
+  }, []);
+
   const toggleTheme = () => {
     setIsDark(!isDark);
     document.documentElement.classList.toggle("dark");
@@ -43,27 +70,61 @@ export default function Popup() {
     time: string;
     interval: string;
   }) => {
-    await storage.saveReminder({
-      text: data.text,
-      time: data.time,
-      interval: data.interval as "once" | "daily" | "hourly",
-      isActive: true,
-    });
-    loadReminders();
+    try {
+      await storage.saveReminder({
+        text: data.text,
+        time: data.time,
+        interval: data.interval as "once" | "daily" | "hourly",
+        isActive: true,
+      });
+      loadReminders();
+      toast.success("Reminder created successfully! 🎉");
+    } catch (error) {
+      toast.error("Failed to create reminder");
+      console.error(error);
+    }
   };
 
   const handleToggleReminder = async (id: string) => {
-    await storage.toggleReminder(id);
-    loadReminders();
+    try {
+      await storage.toggleReminder(id);
+      loadReminders();
+
+      const reminder = reminders.find((r) => r.id === id);
+      if (reminder) {
+        if (!reminder.isActive) {
+          toast.success("Reminder activated");
+        } else {
+          toast.info("Reminder paused");
+        }
+      }
+    } catch (error) {
+      toast.error("Failed to toggle reminder");
+      console.error(error);
+    }
   };
 
   const handleDeleteReminder = async (id: string) => {
-    await storage.deleteReminder(id);
-    loadReminders();
+    try {
+      await storage.deleteReminder(id);
+      loadReminders();
+      toast.success("Reminder deleted");
+    } catch (error) {
+      toast.error("Failed to delete reminder");
+      console.error(error);
+    }
   };
 
   return (
     <div className="w-[400px] h-[600px] flex flex-col">
+      {/* Toaster */}
+      <Toaster
+        position="top-center"
+        theme={isDark ? "dark" : "light"}
+        richColors
+        closeButton
+      />
+
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: -20 }}
